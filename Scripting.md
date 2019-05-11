@@ -30,6 +30,8 @@ goto BEGIN
 
 In the above example a prompt is displayed to the user with the `echo` command. The script then waits for a keypress, and stores the value in the variable `K`. 2 conditional statements check for expected keys, and if matched, invoke a command. In this case they `goto` a label that is defined later in the file. If the conditionals don't change the code flow, then the program says it is mad, and goes back to the beginning. 
 
+You may press ALT-4 to break out of a script.
+
 ## AUTOCMD - Running a script on startup
 
 If the first device on your system has a file named `AUTOCMD` then this script will be run immediately instead of the display of the Force Command banner and `tipibeeps`.
