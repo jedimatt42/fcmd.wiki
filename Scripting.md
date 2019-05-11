@@ -1,0 +1,31 @@
+Scripts are sequences of commands for Force Command organized in a text file. The TI must be able to open the file in DISPLAY VARIABLE format, such as files created by the editor bundled with Texas Instruments Editor/Assembler package.
+
+Scripts are invoked with the `call` command. Scripts may invoke other scripts and should return to the calling script when completed.
+
+This simple example script will set the color to black on cyan, clear the screen, and then display the contents of a text file:
+
+```
+color 1 7
+cls
+type TIPI.MENU.WELCOME/TXT
+```
+
+Scripts can interact with the user if you want using the `readkey` command. And then you can utilize the conditional command `if` to take an alternative action. 
+
+```
+BEGIN:
+echo How are you? 1: happy, 2: sad
+readkey K
+if $K == 1 then goto HAPPY
+if $K == 2 then goto SAD
+echo Now I am mad
+goto BEGIN
+HAPPY:
+echo Glad to hear that!
+goto BEGIN
+SAD:
+echo Sorry to hear that.
+goto BEGIN
+```
+
+In the above example a prompt is displayed to the user with the `echo` command. The script then waits for a keypress, and stores the value in the variable `K`. 2 conditional statements check for expected keys, and if matched, invoke a command. In this case they `goto` a label that is defined later in the file. If the conditionals don't change the code flow, then the program says it is mad, and goes back to the beginning. 
