@@ -1,5 +1,3 @@
-# call 
-
 ## Syntax: 
 
 `call <filepath>`
