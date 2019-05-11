@@ -24,7 +24,7 @@ or
 [1000.TIPI.GAMES]
 $ cd TIPI.
 
-[100.TIPI.]
+[1000.TIPI.]
 $
 ```
 
