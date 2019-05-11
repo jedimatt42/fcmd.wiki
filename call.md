@@ -31,4 +31,9 @@ Run a native txt (MENU.TXT) file from a directory on TIPI as a script
 $ call TIPI.SCRIPTS.MENU/TXT
 ```
 
-`call PI.HTTPS://myserver.com/bestscriptever.txt`
+Run a native txt file script hosted on a web server
+
+```
+[1800.IDE1.]
+call PI.HTTPS://myserver.com/bestscriptever.txt`
+```
