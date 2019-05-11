@@ -71,3 +71,12 @@ MENU       DIS/VAR 80     1
 $
 ```
 (Note: those numbers are probably a bug)
+
+A list of individual commands/topics are available with the `help` command. You can then get a brief description by passing the topic as argument to the `help` command.
+
+```
+[1000.TIPI.]
+$ help cd
+cd <path>|.. - switch to a different drive or directory
+```
+
