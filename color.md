@@ -7,6 +7,7 @@
 Sets the color for text on the screen.
 
 `F` - The foreground color
+
 `B` - optional. The background color
 
 In 9918 40 column mode, all characters on the screen share a single color attribute register. Changing the colors changes all characters and the border immediately.
