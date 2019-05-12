@@ -7,6 +7,8 @@
 Lists all the device names found on your system that appear to be file storage devices.
 The listing is organized by `crubase` 
 
+This is intended to be useful for visualizing which devices in your system may require disambiguation when specifying paths.
+
 ## Examples
 
 ```
