@@ -25,7 +25,8 @@ Hello There!
 Move to the top row on the screen (1) and column 22. Then display a greeting
 
 ```
-echo \e[1;22HGreetings!
+echo /n \e[1;22H
+echo Greetings!
 ```
 
 Display the value of a variable
