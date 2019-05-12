@@ -12,6 +12,10 @@ Useful for verifying copy results from untested devices.
 
 ```
 [1800.TIPI.]
+$ checksum TREASURE
+checksum: FC4A
+
+[1800.TIPI.]
 $ copy TREASURE WDS1.
 
 [1800.TIPI.]
