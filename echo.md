@@ -28,3 +28,9 @@ Move to the top row on the screen (1) and column 22. Then display a greeting
 echo \e[1;22HGreetings!
 ```
 
+Display the value of a variable
+
+```
+echo $(VARNAME)
+```
+
