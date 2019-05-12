@@ -18,8 +18,12 @@ File details include the 10 character name, file type, record length (if appropr
 File type abbreviations:
 * `DIS` - Display (ascii data records)
 * `INT` - Internal (binary data records)
-* `VAR` - Variable record length
+* `VAR` - Variable record lengthDisplay type files are abbreviated `DIS`
+Display type files are abbreviated `DIS`
+
 * `FIX` - Fixed record length
+* `PROGRAM` - Memory image dump
+* `DIR` - Directory
 
 ## Examples
 
