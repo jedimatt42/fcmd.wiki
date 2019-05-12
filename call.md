@@ -2,7 +2,7 @@
 
 `call <filepath>`
 
-## Runs a script
+> Runs a script
 
 `<filepath>` may be the name of a file in the current working directory, or a fully qualified path starting with the device path.
 
