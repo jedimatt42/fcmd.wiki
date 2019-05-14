@@ -22,6 +22,7 @@ $ tipimap
 DSK1 => TIPI.FUN.
 DSK3 => TIPI.BACKUPS.
 URI1 => PI.HTTPS://somwhere.great.com/
+```
 
 To clear the URI1 mapping
 
