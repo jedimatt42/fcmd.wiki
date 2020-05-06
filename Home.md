@@ -1,7 +1,7 @@
 # Force Command for the TI-99/4A
 Force Command is a command module for the TI-99/4A home computer from the early 80s. It is an interactive command line shell such as MSDOS 'command.com' for file management as well as batch scripting for the 4A.
 
-There was a predecessor named 4ADOS from back in the 80s as well. However, this user found that program irritating. So I have ignored 4ADOS, and taken inspiration from the manuals of MSDOS 2.11 and my own use of MSXDOS.
+There was prior art named 4ADOS from back in the 80s as well. However, this user found that program irritating. So I have ignored 4ADOS, and taken inspiration from the manuals of MSDOS 2.11 and my own use of MSXDOS.
 
 ## Minimum Requirements
 
