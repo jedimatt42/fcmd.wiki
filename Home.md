@@ -24,7 +24,7 @@ It has been tested by the author on the following hardware:
 
 ### Drive support
 
-It has been authored to support disk access from the pre-existing rare devices that are out there, however the author cannot test with those devices. See [Compatibility] for details.
+It has been authored to support disk access from the pre-existing rare devices that are out there, however the author cannot test with those devices. See [Compatibility](Compatibility) for details.
 
 ### Video support
 
