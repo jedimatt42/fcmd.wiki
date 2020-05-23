@@ -6,8 +6,10 @@
 
 list the contents of a directory. 
 
-`/w` - optional. Format listing into simple columns of file names
-`path` - optional. List a specified directory instead of the current working directory.
+`/w`   - optional. Format listing into simple columns of file names
+`path` - optional. full or relative path to directory or file pattern
+         wildcard '*' may be at beginning or end of name but not both
+         examples: DSK1.*BAS, DSK1.MUNCHM*, TELN*, *S
 
 The column output mode displays only the filenames, and adapts to 40 or 80 column screen mode automatically.
 
