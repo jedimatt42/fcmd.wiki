@@ -5,8 +5,8 @@
 ## Description
 
 `fileset` - path and file pattern for source files to copy
-            wildcard '*' may be at beginning or end of name but not both
-            examples: DSK1.*BAS, DSK1.MUNCHM*, TELN*, *S
+            wildcard `'*'` may be at beginning or end of name but not both
+            examples: `DSK1.*BAS`, `DSK1.MUNCHM*`, `TELN*`, `*S`
 
 `path` - destination directory to copy to
 
