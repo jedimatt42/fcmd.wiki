@@ -1,5 +1,15 @@
 # Index of commands supported by Force Command
 
+| Commands |        |     |     |     |
+| -------- | ------ | --- | --- | --- |
+| [call](#run-a-script) | [cd](#change-directory) | [cfmount](#mount-compact-flash-volumes) | [checksum](#file-checksum) | [cls](#clear-screen) |
+| [color](#set-color) | [copy](#copy-files) | [delete](#delete-file) | [dir](#list-directory) | [drives](#list-drives) |
+| [echo](#echo-to-terminal) | [env](#environment-variables) | [exit](#exit-force-command) | [fg99](#finalgrom) | [ftp](#ftp-client) |
+| [goto](#goto) | [help](#help) | [if](#conditional) | [labels](#label) | [load](#load-ea5-program) |
+| [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [protect](#protect-file) | [readkey](#read-keyboard) | [rename](#rename-file) |
+| [rmdir](#remove-directory) | [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) |
+| [type](#type-file-to-terminal) | [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) | [xb](#run-xb-program) |
+
 ## Run a script
 
 `call <filepath>`
