@@ -232,7 +232,7 @@ echo Something to look at
 Copy a file set to a directory or device
 fileset - path and file pattern for source files to copy. Wildcard * may be at beginning or end of name but not both
 
-examples: `DSK1.*BAS, DSK1.MUNCHM*, TELN*, *S`
+wildcard examples: `DSK1.*BAS, DSK1.MUNCHM*, TELN*, *S, *`
 
 `path` - destination device and directory
 
@@ -247,6 +247,14 @@ $ cd 1100.DSK1.
 [1100.DSK1.]
 $ copy QUEST TIPI.TOD.
 ```
+
+or copy all files from a disk to the GAMES folder on a scsi drive
+
+```
+[1000.IDE1.]
+$ copy 1100.DSK1.* SCS1.GAMES.
+```
+
 
 ## Delete File
 
