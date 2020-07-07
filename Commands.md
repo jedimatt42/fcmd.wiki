@@ -817,17 +817,19 @@ $ width 80
 
 Switch a FinalGROM99 to an Extended BASIC cartridge, configured to RUN the specified program. Default cartridge name is TIXB_G with start address 25474. Use variable `XBMOD` to override cartridge name, and `XBADDR` to override start address.
 
-| XB Version | Program Name      | XBADDR |
-| ---------- | ----------------- | ------ |
-| TI XB 101  | TI EXTENDED BASIC |  25474 |
-| TI XB 110  | TI EXTENDED BASIC |  25458 |
-| XB GEM     | XB256             |  27125 |
-| XB GEM     | EXTENDED BASIC+   |  27107 |
-| XB GEM     | TML 2 COLORS      | -17000 |
-| XB GEM     | TML 16 COLORS     | -16989 |
-| XB GEM     | T40XB             | -12381 |
-| RXB 2015E  | RXB 2015 MENU     |  32460 |
-| RXB 2015E  | RXB 2015 NO MENU  |  32419 |
+| XB Version              | Program Name          | XBADDR |
+| ----------------------- | --------------------- | ------ |
+| TI XB 101               | TI EXTENDED BASIC     |  25474 |
+| TI XB 110               | TI EXTENDED BASIC     |  25458 |
+| J&KH SXB 120            | SUPER X-BASIC         |  25458 |
+| XB GEM                  | XB256                 |  27125 |
+| XB GEM                  | EXTENDED BASIC+       |  27107 |
+| XB GEM                  | TML 2 COLORS          | -17000 |
+| XB GEM                  | TML 16 COLORS         | -16989 |
+| XB GEM                  | T40XB                 | -12381 |
+| RXB 2015E               | RXB 2015 MENU         |  32460 |
+| RXB 2015E               | RXB 2015 NO MENU      |  32419 |
+| Mechatronics XB II Plus | MECHATRONIC EXT BASIC | -14778 |
 
 The numbers above are from the addresses found from the GROM program list of each cartridge.
 
