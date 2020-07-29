@@ -827,6 +827,7 @@ Switch a FinalGROM99 to an Extended BASIC cartridge, configured to RUN the speci
 
 | XB Version              | Program Name          | XBADDR |
 | ----------------------- | --------------------- | ------ |
+| TI XB 100               | TI EXT BASIC V100     |  25458 |
 | TI XB 101               | TI EXTENDED BASIC     |  25474 |
 | TI XB 110               | TI EXTENDED BASIC     |  25458 |
 | J&KH SXB 120            | SUPER X-BASIC         |  25458 |
