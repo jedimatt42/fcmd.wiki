@@ -2,49 +2,15 @@
 
 | Commands |        |     |     |     |
 | -------- | ------ | --- | --- | --- |
-| [call](#run-a-script) | [cd](#change-directory) | [cfmount](#mount-compact-flash-volumes) | [checksum](#file-checksum) | [cls](#clear-screen) |
+| [cd](#change-directory) | [cfmount](#mount-compact-flash-volumes) | [checksum](#file-checksum) | [cls](#clear-screen) |
 | [color](#set-color) | [copy](#copy-files) | [delete](#delete-file) | [dir](#list-directory) | [drives](#list-drives) |
 | [echo](#echo-to-terminal) | [env](#environment-variables) | [exit](#exit-force-command) | [fg99](#finalgrom) | [ftp](#ftp-client) |
 | [goto](#goto) | [help](#help) | [if](#conditional) | [labels](#label) | [load](#load-ea5-program) |
-| [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [protect](#protect-file) | [readkey](#read-keyboard) | [rename](#rename-file) |
+| [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) |
+| [protect](#protect-file) | [readkey](#read-keyboard) | [rename](#rename-file) |
 | [rmdir](#remove-directory) | [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) |
 | [type](#type-file-to-terminal) | [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) | [xb](#run-xb-program) |
 
-## Run a script
-
-`call <filepath>`
-
-File must be DISPLAY VARIABLE file.
-
-Special file: AUTOCMD - First drive will be scanned for existance of AUTOCMD. If present it will run.
-
-Changes when AUTOCMD is found:
-
-- startup banner is suppressed.
-- initial tipibeeps sound is suppressed.
-
-### Examples
-
-Run the script DSK1.MENU
-
-```
-[1100.DSK1.]
-$ call MENU
-```
-
-Run a native txt (MENU.TXT) file from a directory on TIPI as a script
-
-```
-[1000.TIPI.]
-$ call TIPI.SCRIPTS.MENU/TXT
-```
-
-Run a native txt file script hosted on a web server
-
-```
-[1800.IDE1.]
-call PI.HTTPS://myserver.com/bestscriptever.txt`
-```
 
 ## Change Directory
 
@@ -258,9 +224,13 @@ $ copy 1100.DSK1.* SCS1.GAMES.
 
 ## Delete File
 
-`delete <filepath>`
+`delete [/y] <fileset>`
 
-Delete file at given path
+Delete specified fileset. Fileset may be wildcarded as described for the `path` parameter of the [`dir`](#list-directory) command.
+
+`/y` - optional. yes to delete all that match fileset.
+
+`fileset` - file specification for files to delete. Wildcard * may be at beginning or end of name but not both
 
 ### Examples
 
