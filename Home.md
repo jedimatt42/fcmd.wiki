@@ -10,7 +10,7 @@ There was prior art named 4ADOS from back in the 80s as well. However, this user
 * TI-99/4A
 * 32K expansion ram
 * Some filesystem device
-* 64K Cartridge
+* 128K Cartridge
 
 ## Hardware compatibility
 
