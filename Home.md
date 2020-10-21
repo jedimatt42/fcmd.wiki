@@ -38,9 +38,9 @@ The mode can be switched with the [width] command and color can also be controll
 
 It is distributed as 2 files:
 * FCMDG.bin - Single GROM with program entry "AUTOCMD" and power up routine to start the ROM automatically.
-* FCMDC.bin - 64k ROM with program entry title: "FORCE CMD" (Non-inverted ROM file)
+* FCMDC.bin - 128K ROM with program entry title: "FORCE CMD" (Non-inverted ROM file)
 
-It is designed to be run from the FinalGROM99. However it should also work from an UberGROM. Or presently any 64K or greater eprom board sacrificing the startup GROM.
+It is designed to be run from the FinalGROM99. However it should also work from an UberGROM. Or presently any 128K or greater eprom board sacrificing the startup GROM.
 
 When used on a FinalGROM99, there will be 2 menu entries:
 
