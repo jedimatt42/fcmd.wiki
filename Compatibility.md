@@ -4,14 +4,16 @@
 
 Force Command has been tested either through real hardware or emulation to manage files on the following storage devices:
 
-* TIPI
-* Texas Instruments DSSD Floppy Disk Controller
-* Corcomp Floppy Disk Controller
-* Myarc HFDC
-* Theiry's IDE w/Fred Kaal's IDEAL DSR
-* Fred Kaal's HDX
-* Horizon Ramdisk
-* WHT SCSI
+* TIPI (hardware)
+* Texas Instruments DSSD Floppy Disk Controller (hardware)
+* Corcomp Floppy Disk Controller (emulation)
+* Myarc HFDC (emulation)
+* Theiry's IDE w/Fred Kaal's IDEAL DSR (hardware)
+* Fred Kaal's HDX (community)
+* Horizon Ramdisk (emulation)
+* WHT SCSI (hardware)
+
+Tests were at a moment in time. If you see something, say something. I don't retest hardware I don't have otherwise.
 
 ## Display
 
