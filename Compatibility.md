@@ -17,7 +17,8 @@ Tests were at a moment in time. If you see something, say something. I don't ret
 
 ## Display
 
-* 40 column text mode on the TMS9918 VDP and 9938/58 VDPs
-* 80 column text mode with color on F18A display adapter
+* 40x24 column text mode on the TMS9918 VDP 
+* 80x26 column text mode on 9938/58 VDPs
+* 80x30 column text mode with color on F18A display adapter
 
 
