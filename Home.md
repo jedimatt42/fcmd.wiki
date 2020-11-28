@@ -17,6 +17,7 @@ There was prior art named 4ADOS from back in the 80s as well. However, this user
 It has been tested by the author on the following hardware:
 
 * TI-99/4A
+* SAMS
 * F18A VGA adapter
 * FinalGROM99
 * TIPI
