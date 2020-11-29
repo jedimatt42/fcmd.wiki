@@ -5,8 +5,8 @@
 | [cd](#change-directory) | [cfmount](#mount-compact-flash-volumes) | [checksum](#file-checksum) | [cls](#clear-screen) |
 | [color](#set-color) | [copy](#copy-files) | [delete](#delete-file) | [dir](#list-directory) | [drives](#list-drives) |
 | [echo](#echo-to-terminal) | [env](#environment-variables) | [exit](#exit-force-command) | [fg99](#finalgrom) | [ftp](#ftp-client) |
-| [goto](#goto) | [help](#help) | [if](#conditional) | [labels](#label) | [load](#load-ea5-program) |
-| [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) |
+| [goto](#goto) | [help](#help) | [history](#history) | [if](#conditional) | [labels](#label) |
+| [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) |
 | [protect](#protect-file) | [readkey](#read-keyboard) | [rename](#rename-file) |
 | [rmdir](#remove-directory) | [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) |
 | [type](#type-file-to-terminal) | [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) | [xb](#run-xb-program) |
@@ -488,6 +488,17 @@ call cd checksum cls color copy delete drives...
 $ help cls
 cls - clear the screen and relocate cursor to upper left
 ```
+
+## History
+
+`history`
+
+List previous commands to terminal. Commands will be numbered most recent first.
+You may also scroll through history at the command prompt by just pressing the up and down arrows. The FCTN-8(REDO) key performs the same as up arrow. When there are no more entries in either direction, you'll receive an empty buffer.
+
+You may also recall an item into the edit buffer using the number of the item, prefixed with an exclamation mark. `!7` recalls the 7th previous command.
+
+History is limited to a single item for systems without a SAMS memory board.
 
 ## Conditional
 

@@ -97,3 +97,6 @@ Common ANSI commands include but are not limited to:
 - change color: `0x27 '[' '3' '0' ';' '1' '0' '6' 'm'`
 - move cursor to top left corner: `0x27 '[' '1' ; '1' 'H'`
 - clear screen: `0x27 '[' '2' 'J'`
+
+
+## TODO: Add all the api calls.
