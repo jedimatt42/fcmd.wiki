@@ -88,6 +88,138 @@ Output the sequence of characters in the null terminated c-string 'str'. See sec
 
 - const char* str - address of 0 terminated byte sequence to display
 
+## fc_sams_map_page - set page to address
+
+Signature: `void fc_sams_map_page(int page, int addr)`
+
+## fc_sams_alloc_pages - reserve a set of pages
+
+Signature: `int fc_sams_alloc_pages(int count)`
+
+## fc_sams_free_pages - release a set of pages
+
+Signature: `int fc_sams_free_pages(int count)`
+
+## fc_sys_info - retrieve DSR related data pointers
+
+Signature: `void fc_sys_info(struct SystemInformation* info)`
+
+## fc_sams_info - retrieve SAMS page allocation details
+
+Signature: `void fc_sams_info(struct SamsInformation* info)`
+
+## fc_vars_get - get environment variable
+
+Signature: `char* fc_vars_get(char* name)`
+
+## fc_vars_set - set environment variable
+
+Signature: `void fc_vars_set(char* name, char* value)`
+
+## fc_exec - run a Force Command commandline
+
+Signature: `int fc_exec(char* command)`
+
+## fc_dsr_ea5load - run an EA5 Program Image
+
+Signature: `unsigned int fc_dsr_ea5load(struct DeviceServiceRoutine * dsr, const char *fname)`
+
+## fc_dsr_open - open a file
+
+Signature: `unsigned int fc_dsr_open(struct DeviceServiceRoutine* dsr, struct PAB* pab, const char* fname, int flags, int reclen)`
+
+## fc_dsr_close - close a file
+
+Signature: `unsigned int fc_dsr_close(struct DeviceServiceRoutine* dsr, struct PAB* pab)`
+
+## fc_dsr_read - read a file record
+
+Signature: `unsigned int fc_dsr_read(struct DeviceServiceRoutine* dsr, struct PAB* pab, int recordNumber)`
+
+## fc_dsr_write - write a file record
+
+Signature: `unsigned int fc_dsr_write(struct DeviceServiceRoutine* dsr, struct PAB* pab, unsigned char* record, int reclen)`
+
+## fc_dsr_status - get file status
+
+Signature: `unsigned int fc_dsr_status(struct DeviceServiceRoutine* dsr, struct PAB* pab)`
+
+## fc_dsr_reset - seek to record in file
+
+Signature: `unsigned int fc_dsr_reset(struct DeviceServiceRoutine* dsr, struct PAB* pab, int record)`
+
+## fc_dsr_delete - delete a file
+
+Signature: `unsigned int fc_dsr_delete(struct DeviceServiceRoutine* dsr, struct PAB* pab)`
+
+## fc_path2iocode - get lvl2 IO subprogram and drive unit number
+
+Signature: `unsigned int fc_path2iocode(const char* currentPath)`
+
+## fc_lvl2_input - direct file block input
+
+Signature: `unsigned int fc_lvl2_input(int crubase, unsigned int iocode, char *filename, unsigned int blockcount, struct AddInfo *addInfoPtr)`
+
+## fc_lvl2_output - direct file block output
+
+Signature: `unsigned int fc_lvl2_output(int crubase, unsigned int iocode, char *filename, unsigned int blockcount, struct AddInfo *addInfoPtr)`
+
+## fc_lvl2_protect - protect or unprotect a file
+
+Signature: `unsigned int fc_lvl2_protect(int crubase, unsigned int iocode, char *filename, int protect)`
+
+## fc_lvl2_rename - rename a file
+
+Signature: `unsigned int fc_lvl2_rename(int crubase, unsigned int iocode, char *oldname, char *newname)`
+
+## fc_lvl2_setdir - set device directory for subsequent lvl2 operation
+
+Signature: `unsigned int fc_lvl2_setdir(int crubase, unsigned int iocode, char* path)`
+
+## fc_lvl2_mkdir - create a new directory
+
+Signature: `unsigned int fc_lvl2_mkdir(int crubase, unsigned int iocode, char *dirname)`
+
+## fc_lvl2_rmdir - remove a directory
+
+Signature: `unsigned int fc_lvl2_rmdir(int crubase, unsigned int iocode, char *dirname)`
+
+## fc_lvl2_rendir - rename a directory
+
+Signature: `unsigned int fc_lvl2_rendir(int crubase, unsigned int iocode, char *oldname, char *newname)`
+
+## fc_tcp_connect - open a tcp client socket
+
+Signature: `unsigned int fc_tcp_connect(unsigned int socketId, unsigned char* hostname, unsigned char* port)`
+
+## fc_tcp_close - close a tcp socket
+
+Signature: `unsigned int fc_tcp_close(unsigned int socketId)`
+
+## fc_tcp_read_socket - read from a tcp socket
+
+Signature: `int fc_tcp_read_socket(unsigned int socketId, unsigned char* buf, int bufsize)`
+
+## fc_tcp_send_chars - write to a tcp socket
+
+Signature: `int fc_tcp_send_chars(unsigned int socketId, unsigned char* buf, int size)`
+
+## fc_tipi_on - map in TIPI rom and IO
+
+Signature: `void fc_tipi_on()`
+
+## fc_tipi_off - unmap TIPI rom and IO
+
+Signature: `void fc_tipi_off()`
+
+## fc_tipi_sendmsg - send low level message to TIPI
+
+Signature: `void fc_tipi_sendmsg(unsigned int len, const unsigned char *buf)`
+
+## fc_tipi_recvmsg - receive low level message from TIPI
+
+Signature: `void fc_tipi_recvmsg(unsigned int *len, unsigned char *buf)`
+
 ## ANSI Terminal
 
 Enhanced screen output capabilities exist by utilizing standard ANSI display sequences to manipulate color (if using supported F18A display hardware), display location, and special characters from IBM terminal graphics or formally codepage-437 character set.
@@ -97,6 +229,3 @@ Common ANSI commands include but are not limited to:
 - change color: `0x27 '[' '3' '0' ';' '1' '0' '6' 'm'`
 - move cursor to top left corner: `0x27 '[' '1' ; '1' 'H'`
 - clear screen: `0x27 '[' '2' 'J'`
-
-
-## TODO: Add all the api calls.
