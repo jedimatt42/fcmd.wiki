@@ -72,6 +72,14 @@ Read text input from user. The cursor appears at the current screen location.
 - int limit - the maximum length of the buffer `var`
 - int backspace - if 0, the left arrow moves without erasing. if 1, left arrow acts as backspace.
 
+## fc_kscan - scan keyboard for keypress
+
+Signature `unsigned int fc_kscan(unsigned int mode)`
+
+Read the keyboard (or joystick) in the given mode. Returns the key that is currently pressed.
+
+- unsigned int mode - Same modes as TI BASIC `CALL KEY`
+
 ## fc_tputc - write single character to terminal
 
 Signature: `void fc_tputc(int c)`
@@ -151,6 +159,10 @@ Signature: `unsigned int fc_dsr_reset(struct DeviceServiceRoutine* dsr, struct P
 ## fc_dsr_delete - delete a file
 
 Signature: `unsigned int fc_dsr_delete(struct DeviceServiceRoutine* dsr, struct PAB* pab)`
+
+## fc_dsr_catalog - visit each entry in a catalog file
+
+Signature: `unsigned int fc_dsr_catalog(struct DeviceServiceRoutine* dsr, const char* pathname, vol_entry_cb vol_cb, dir_entry_cb dir_cb)`
 
 ## fc_path2iocode - get lvl2 IO subprogram and drive unit number
 
