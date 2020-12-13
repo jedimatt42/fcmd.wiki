@@ -2,15 +2,37 @@
 
 | Commands |        |     |     |     |
 | -------- | ------ | --- | --- | --- |
-| [cd](#change-directory) | [cfmount](#mount-compact-flash-volumes) | [checksum](#file-checksum) | [cls](#clear-screen) |
-| [color](#set-color) | [copy](#copy-files) | [delete](#delete-file) | [dir](#list-directory) | [drives](#list-drives) |
-| [echo](#echo-to-terminal) | [env](#environment-variables) | [exit](#exit-force-command) | [fg99](#finalgrom) | [ftp](#ftp-client) |
+| [bar](#system-bar) | [cd](#change-directory) | [cfmount](#mount-compact-flash-volumes) | [checksum](#file-checksum) | [cls](#clear-screen) |
+| [color](#set-color) | [copy](#copy-files) | [date](#date) | [delete](#delete-file) | [dir](#list-directory) |
+| [drives](#list-drives) | [echo](#echo-to-terminal) | [env](#environment-variables) | [exit](#exit-force-command) | [fg99](#finalgrom) |
 | [goto](#goto) | [help](#help) | [history](#history) | [if](#conditional) | [labels](#label) |
-| [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) |
-| [protect](#protect-file) | [readkey](#read-keyboard) | [rename](#rename-file) |
-| [rmdir](#remove-directory) | [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) |
-| [type](#type-file-to-terminal) | [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) | [xb](#run-xb-program) |
+| [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) | [protect](#protect-file) |
+| [readkey](#read-keyboard) | [rename](#rename-file) | [rmdir](#remove-directory) | [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) |
+| [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) | [type](#type-file-to-terminal) | [unprotect](#unprotect-file) | [ver](#print-version) |
+| [width](#set-screen-width) | [xb](#run-xb-program) |
 
+
+## System Bar
+
+`bar on|off`
+
+Turn system bar display on or off. Bar is shown at the top row of the screen and displays current time if a clock is available.
+
+The source of clock information is controlled by the system environment variable `CLOCK`.
+`CLOCK` may be set to one of the following values:
+
+* PI.CLOCK
+* CLOCK
+* IDE.TIME
+
+If not set, the default is to use `PI.CLOCK`.
+
+### Example
+
+```
+[1000.TIPI.]
+$ bar on
+```
 
 ## Change Directory
 
@@ -221,6 +243,21 @@ or copy all files from a disk to the GAMES folder on a scsi drive
 $ copy 1100.DSK1.* SCS1.GAMES.
 ```
 
+## Date
+
+`date`
+
+Print current date and time
+
+### Example
+
+```
+[1100.DSK1.]
+$ date
+Wed,05/16/2021 1:35:23pm
+```
+
+See [bar](#system-bar) for details on clock source.
 
 ## Delete File
 
@@ -390,65 +427,6 @@ Assuming on your FinalGROM99 sd-card, next to FCMDG.bin you have TIXB_G and rela
 ```
 [1100.DSK1.]
 $ fg99 TIXB_G
-```
-
-## FTP Client
-
-`ftp`
-
-Opens an FTP (File Transfer Protocol) prompt on your TI-99/4A.
-
-There is a help command inside the ftp prompt. It currently supports the following commands:
-
-```
-open - <hostname> [port] - connect to an ftp server, defaults to port 21
-dir [pathname] - list directory
-   alias: ls
-pwd - show current server directory
-cd <pathname> - change server directory location
-get <filename> [tiname] - retrieve a file
-bye - close connection
-   aliases: exit, quit
-```
-
-Upon opening a connection, you will be prompted for a login name and password.
-
-When using `get`, the server filename will be transformed into a 10 character TI name. Spaces will be changed to `_` and periods `.` will be transformed to forward slash `/`
-
-Files received will be saved to the current working directory in Force Command before you entered the ftp prompt.
-
-### Examples
-
-Login to ftp.whtech.com and get a file
-
-```
-[1100.DSK1.]
-$ ftp
-ftp> open ftp.whtech.com
-connected
-220 ...
-login: anonymous
-331 Please specify a password
-password:
-...
-...
-230 User anonymous logged in
-ftp> cd TIPI
-250 CWD command successful
-ftp> dir WEATHE?
-227 Entering Passive Mode (.....)
-150 Opening ASCII mode data connection for file list
--rw-r--r--   1 ftp     ftp      8320 Oct 31  2018 WEATHER
--rw-r--r--   1 ftp     ftp       640 Oct 31  2018 WEATHES
-226 Transfer Complete
-ftp> get WEATHER
-200 Type set to I
-227 Entering Passive Mode (.....)
-150 Opening BINARY mode data connection for WEATHER (8320 bytes)
-found TIFILES header
-.........................................
-226 Transfer complete
-ftp>
 ```
 
 ## Goto
