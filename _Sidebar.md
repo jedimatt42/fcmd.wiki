@@ -4,6 +4,7 @@
 * [Commands](/jedimatt42/fcmd/wiki/Commands)
 * [Scripting](/jedimatt42/fcmd/wiki/Scripting)
 * [API](/jedimatt42/fcmd/wiki/API)
+* [Variables](/jedimatt42/fcmd/wiki/Variables)
 
 # Executables
 

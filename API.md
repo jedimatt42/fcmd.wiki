@@ -100,13 +100,26 @@ Output the sequence of characters in the null terminated c-string 'str'. See sec
 
 Signature: `void fc_sams_map_page(int page, int addr)`
 
+If sams is available, maps the page number to the given address. When the system starts, pages 0 and 1 are allocated to lower memory expansion and used by Force Command for data and stack. Page 2, is used to hold command line history. When a program is loaded, upper memory expansion is populated with the next 6 available pages. These pages are automatically freed when the program returns back to Force Command, or previous calling executable before it is mapped back in.
+
+- int page - SAMS page number to map into the given address
+- int addr - memory address to assign page to. Should be on a 4K boundary between and including 0xA000 and 0xF000
+
 ## fc_sams_alloc_pages - reserve a set of pages
 
 Signature: `int fc_sams_alloc_pages(int count)`
 
+Return the base page number for the set of allocated pages.
+
+- int count - number of pages to allocate
+
 ## fc_sams_free_pages - release a set of pages
 
 Signature: `int fc_sams_free_pages(int count)`
+
+Free pages returning the number of the first free page.
+
+- int count - number of pages to free
 
 ## fc_sys_info - retrieve DSR related data pointers
 

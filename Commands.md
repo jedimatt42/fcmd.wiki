@@ -7,9 +7,9 @@
 | [drives](#list-drives) | [echo](#echo-to-terminal) | [env](#environment-variables) | [exit](#exit-force-command) | [fg99](#finalgrom) |
 | [goto](#goto) | [help](#help) | [history](#history) | [if](#conditional) | [labels](#label) |
 | [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) | [protect](#protect-file) |
-| [readkey](#read-keyboard) | [rename](#rename-file) | [rmdir](#remove-directory) | [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) |
-| [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) | [type](#type-file-to-terminal) | [unprotect](#unprotect-file) | [ver](#print-version) |
-| [width](#set-screen-width) | [xb](#run-xb-program) |
+| [pwd](#print-working-directory) | [readkey](#read-keyboard) | [rename](#rename-file) | [rmdir](#remove-directory) | [sysinfo](#system-information)
+| [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) | [type](#type-file-to-terminal)
+| [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) |[xb](#run-xb-program) |
 
 
 ## System Bar
@@ -19,13 +19,8 @@
 Turn system bar display on or off. Bar is shown at the top row of the screen and displays current time if a clock is available.
 
 The source of clock information is controlled by the system environment variable `CLOCK`.
-`CLOCK` may be set to one of the following values:
 
-* PI.CLOCK
-* CLOCK
-* IDE.TIME
-
-If not set, the default is to use `PI.CLOCK`.
+See [CLOCK](Variables#CLOCK) for details.
 
 ### Example
 
@@ -80,6 +75,19 @@ $ cd DSK1.
 
 [1000.DSK1.]
 $
+```
+
+## Print Working Directory
+
+`pwd`
+
+Print the current working directory, which by default shows up in the command line prompt, but that may be overridden.
+
+Example:
+
+```
+> PWD
+1100.TIPI.GAMES.
 ```
 
 ## Mount Compact Flash Volumes
@@ -826,3 +834,9 @@ $ XBMOD=XBGEM_G
 $ XBADDR=-12381
 $ XB CALMING
 ```
+
+## System Information
+
+`sysinfo`
+
+Display some details about current system such as display type, and memory type.
