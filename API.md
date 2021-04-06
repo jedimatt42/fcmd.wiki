@@ -245,6 +245,23 @@ Signature: `void fc_tipi_sendmsg(unsigned int len, const unsigned char *buf)`
 
 Signature: `void fc_tipi_recvmsg(unsigned int *len, unsigned char *buf)`
 
+## fc_find_dsr - return the device service routine info for a given device name. Search starts at given crubase.
+
+Signature: `struct DeviceServiceRoutine* fc_find_dsr(char* devicename, int crubase)`
+
+Use crubase of `0` to search all drives like a traditional DSRLNK. Use a specific crubase to restrict search to
+DSRs of a single expansion board.
+
+## fc_parse_path_parm - set canonical file name and dsr for given path name.
+
+Signature: `void fc_parse_path_param(char* str_in, struct DeviceServiceRoutine** dsr, char* buffer, int requirements)`
+
+Given `str_in` update the address of a DSR and normalize the path name into buffer. `requirements` can be PR_OPTIONAL, PR_REQUIRED, or PR_WILDCARD.
+
+- PR_OPTIONAL - file specified by str_in does not have to exist already.
+- PR_REQUIRED - str_in must specify an existing file.
+- PR_WILDCARD - interpret `*` wildcards, returning parent directory into buffer. Wildcard pattern is staged for use with `fc_dsr_catalog`.
+
 ## ANSI Terminal
 
 Enhanced screen output capabilities exist by utilizing standard ANSI display sequences to manipulate color (if using supported F18A display hardware), display location, and special characters from IBM terminal graphics or formally codepage-437 character set.
