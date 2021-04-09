@@ -125,61 +125,113 @@ Free pages returning the number of the first free page.
 
 Signature: `void fc_sys_info(struct SystemInformation* info)`
 
+Populate information into SystemInformation structure. Providing:
+
+* dsrList - array of device names and their DSR address. List ends if name is empty.
+* currentDsr - pointer to DSR entry for device of current working directory.
+* currentPath - null terminated string of shell current working directory.
+* vdp_io_buf - VDP address dsr routines use to buffer data.
+
 ## fc_sams_info - retrieve SAMS page allocation details
 
 Signature: `void fc_sams_info(struct SamsInformation* info)`
+
+* next_page - number of next page that would be allocated.
+* total_pages - number of 4K pages the SAMS board supports.
 
 ## fc_vars_get - get environment variable
 
 Signature: `char* fc_vars_get(char* name)`
 
+Returns the address of the value of an environment variable. Becomes invalid if variable is changed.
+
 ## fc_vars_set - set environment variable
 
 Signature: `void fc_vars_set(char* name, char* value)`
+
+Changes the value of an environment variable. Value of 0 unsets the variable.
 
 ## fc_exec - run a Force Command commandline
 
 Signature: `int fc_exec(char* command)`
 
+Run the command as though it was typed in the ForceCommand shell. If command runs another executable
+then SAMS is required, the current executable will be paged out, and new pages will be assigned to
+the executable. When it exits, the calling executable will be paged back in.
+
 ## fc_dsr_ea5load - run an EA5 Program Image
 
 Signature: `unsigned int fc_dsr_ea5load(struct DeviceServiceRoutine * dsr, const char *fname)`
+
+Load and run an Editor Assembler Option 5 style machine code binary PROGRAM image file series. 
+If the file exists, the VDP and other memory configurations will be set as close to Editor
+Assembler as possible (except the lower memory expansion utils are not loaded, unless part of 
+the PROGRAM series). If there is any failure to load the sequence of files, the console is 
+reset. Return from the EA5 PROGRAM will reset the console.
 
 ## fc_dsr_open - open a file
 
 Signature: `unsigned int fc_dsr_open(struct DeviceServiceRoutine* dsr, struct PAB* pab, const char* fname, int flags, int reclen)`
 
+Perform a file open operation for record type files. Peripheral Access Block (PAB) struct will be initialized for the file and operation.
+Does not scan DSR lists, but uses the specified DSR. Use fc_find_dsr to search the list if necessary.
+
+flags should be the bitwise combination ( or them together ) of DSR_TYPE_* constants representing the open mode, and record type for the
+file.
+
 ## fc_dsr_close - close a file
 
 Signature: `unsigned int fc_dsr_close(struct DeviceServiceRoutine* dsr, struct PAB* pab)`
+
+Perform a close operation using the state from the previously used PAB.
 
 ## fc_dsr_read - read a file record
 
 Signature: `unsigned int fc_dsr_read(struct DeviceServiceRoutine* dsr, struct PAB* pab, int recordNumber)`
 
+Perform a record read operation. Data will be at the VDP RAM address of pab.VDPBuffer. Number of bytes read is in pab.CharCount.
+
 ## fc_dsr_write - write a file record
 
 Signature: `unsigned int fc_dsr_write(struct DeviceServiceRoutine* dsr, struct PAB* pab, unsigned char* record, int reclen)`
+
+Perform a record write operation. `record` is the data to write. `reclen` specifies how many bytes to write. 
+`record` is not a null terminated C string.
 
 ## fc_dsr_status - get file status
 
 Signature: `unsigned int fc_dsr_status(struct DeviceServiceRoutine* dsr, struct PAB* pab)`
 
+Perform a status operation on the file. Useful for end of file checking. If pab is initialized manually, can be used to check 
+on files that have not been opened yet.
+
 ## fc_dsr_reset - seek to record in file
 
 Signature: `unsigned int fc_dsr_reset(struct DeviceServiceRoutine* dsr, struct PAB* pab, int record)`
+
+Perform a reset operation on an open file. Reset of a `DSR_TYPE_SEQUENTIAL` or `DSR_TYPE_VARIABLE` file 
+will reset to record 0.
 
 ## fc_dsr_delete - delete a file
 
 Signature: `unsigned int fc_dsr_delete(struct DeviceServiceRoutine* dsr, struct PAB* pab)`
 
+Remove a file from disk. Name must be set in pab manually. 
+
 ## fc_dsr_catalog - visit each entry in a catalog file
 
 Signature: `unsigned int fc_dsr_catalog(struct DeviceServiceRoutine* dsr, const char* pathname, vol_entry_cb vol_cb, dir_entry_cb dir_cb)`
 
+Read a device `CATALOG` file, calling `vol_cb` on record 0 with the volume name and other volume details. For each file in the `CATALOG`
+dir_cb will be called with the individual file details.
+
 ## fc_path2iocode - get lvl2 IO subprogram and drive unit number
 
 Signature: `unsigned int fc_path2iocode(const char* currentPath)`
+
+Level2 IO routines require knowledge of what subprogram names in the BASIC subprogram DSR list to use. Different controllers use different
+names, but follow a pattern. Given a file path, this returns the `iocode` to pass to the fc_lvl2_* routines. This iocode embeds the 
+mask for the subprogram names, and the unit number for the device.
 
 ## fc_lvl2_input - direct file block input
 
