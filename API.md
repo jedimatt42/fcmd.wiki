@@ -237,65 +237,112 @@ mask for the subprogram names, and the unit number for the device.
 
 Signature: `unsigned int fc_lvl2_input(int crubase, unsigned int iocode, char *filename, unsigned int blockcount, struct AddInfo *addInfoPtr)`
 
+Perform LVL2 IO direct input from file. This is used to read blocks of a file, or the filesystem entry details (block 0). Blocks are 256 bytes.
+Use `fc_path2iocode` to get value for `iocode` parameter. 
+
+To read the file metadata, initialize AddInfo.first_sector with 0, and read a blockcount of 1. AddInfo.flags will be populated with the 
+file type information, along with other fields in AddInfo.
+
+To read file content, initialize AddInfo.first_sector to block number (1 through total number of blocks) and AddInfo.buffer to VDP address
+that read blocks should be stored in.
+
 ## fc_lvl2_output - direct file block output
 
 Signature: `unsigned int fc_lvl2_output(int crubase, unsigned int iocode, char *filename, unsigned int blockcount, struct AddInfo *addInfoPtr)`
+
+Perform LVL2 IO direct output to a file. This is used to write blocks of a file, or create a file from filesystem entry details with block 0.
+
+Blocks are written by taking the data in VDP at AddInfo.buffer. They are written to block specified by AddInfo.first_sector. 
 
 ## fc_lvl2_protect - protect or unprotect a file
 
 Signature: `unsigned int fc_lvl2_protect(int crubase, unsigned int iocode, char *filename, int protect)`
 
+set protect flag on a file. 
+
 ## fc_lvl2_rename - rename a file
 
 Signature: `unsigned int fc_lvl2_rename(int crubase, unsigned int iocode, char *oldname, char *newname)`
+
+Rename a file. `oldname` and `newname` are limited to 10 characters.
 
 ## fc_lvl2_setdir - set device directory for subsequent lvl2 operation
 
 Signature: `unsigned int fc_lvl2_setdir(int crubase, unsigned int iocode, char* path)`
 
+When performing lvl2 IO operations that use only the 10 character filename and unit number 
+embedded as iocode, you must set the directory for the device before performing the operation.
+
+`path` should include the full device path for the directory, such as: `TIPI.GAMES.ADVENTURES.`
+
 ## fc_lvl2_mkdir - create a new directory
 
 Signature: `unsigned int fc_lvl2_mkdir(int crubase, unsigned int iocode, char *dirname)`
+
+Create a new directory. `dirname` is the 10 character name of the directory to create.
 
 ## fc_lvl2_rmdir - remove a directory
 
 Signature: `unsigned int fc_lvl2_rmdir(int crubase, unsigned int iocode, char *dirname)`
 
+Remove a directory. `dirname` is the 10 character name of the directory to remove.
+
 ## fc_lvl2_rendir - rename a directory
 
 Signature: `unsigned int fc_lvl2_rendir(int crubase, unsigned int iocode, char *oldname, char *newname)`
+
+Rename a directory, from `oldname` to `newname`. `oldname` and `newname` are 10 character directory names.
 
 ## fc_tcp_connect - open a tcp client socket
 
 Signature: `unsigned int fc_tcp_connect(unsigned int socketId, unsigned char* hostname, unsigned char* port)`
 
+Use TIPI to open a TCP socket connection to the specified server hostname and port. Asssociate the open socket
+to the given socketId. Returns the message result documented by TIPI TCP socket API.
+
 ## fc_tcp_close - close a tcp socket
 
 Signature: `unsigned int fc_tcp_close(unsigned int socketId)`
+
+Use TIPI to close an open TCP socket. `socketId` is the handle number used when the socket was opened.
 
 ## fc_tcp_read_socket - read from a tcp socket
 
 Signature: `int fc_tcp_read_socket(unsigned int socketId, unsigned char* buf, int bufsize)`
 
+Use TIPI to read data from a socket. Reading is non-blocking. Returns the number of characters read.
+This will be 0 if no data was available. Data will be stored in `buf`, upto the limit specified by `bufsize`.
+
 ## fc_tcp_send_chars - write to a tcp socket
 
 Signature: `int fc_tcp_send_chars(unsigned int socketId, unsigned char* buf, int size)`
+
+Use TIPI to write data to a socket. Returns TIPI messaging result. May fail if remote has closed 
+the connection. Remote closure is only detectable by performing this write, until it fails.
 
 ## fc_tipi_on - map in TIPI rom and IO
 
 Signature: `void fc_tipi_on()`
 
+Bank in the TIPI DSR ROM and memory mapped IO ports.
+
 ## fc_tipi_off - unmap TIPI rom and IO
 
 Signature: `void fc_tipi_off()`
+
+Remove the TIPI DSR ROM and memory mapped IO ports from the active memory map.
 
 ## fc_tipi_sendmsg - send low level message to TIPI
 
 Signature: `void fc_tipi_sendmsg(unsigned int len, const unsigned char *buf)`
 
+Publish a message to TIPI. See the TIPI Wiki for documentation on raw extensions.
+
 ## fc_tipi_recvmsg - receive low level message from TIPI
 
 Signature: `void fc_tipi_recvmsg(unsigned int *len, unsigned char *buf)`
+
+Read a message from TIPI. 
 
 ## fc_find_dsr - return the device service routine info for a given device name. Search starts at given crubase.
 
