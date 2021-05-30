@@ -4,6 +4,12 @@ Force Command is a command module for the TI-99/4A home computer from the early 
 
 There was prior art named 4ADOS from back in the 80s as well. However, this user found that program irritating. So I have ignored 4ADOS, and taken inspiration from the manuals of MSDOS 2.11 and my own use of MSXDOS.
 
+## Download binaries
+
+I post the latest binaries to first post in thread on Atariage (although I keep renaming the thread) so here is a search link that will always find it:
+
+[Force Command on Atariage](https://atariage.com/forums/search/?&q=Force%20Command%20kinda%20like%20command.com&search_and_or=and&search_in=titles)
+
 ## Minimum Requirements
 
 (Some features will not be available)
