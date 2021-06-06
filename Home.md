@@ -10,6 +10,8 @@ I post the latest binaries to first post in thread on Atariage (although I keep 
 
 [Force Command on Atariage](https://atariage.com/forums/search/?&q=Force%20Command%20kinda%20like%20command.com&search_and_or=and&search_in=titles)
 
+view [ChangeLog](ChangeLog)
+
 ## Minimum Requirements
 
 (Some features will not be available)
