@@ -6,10 +6,10 @@
 | [color](#set-color) | [copy](#copy-files) | [date](#date) | [delete](#delete-file) | [dir](#list-directory) |
 | [drives](#list-drives) | [echo](#echo-to-terminal) | [env](#environment-variables) | [exit](#exit-force-command) | [fg99](#finalgrom) |
 | [goto](#goto) | [help](#help) | [history](#history) | [if](#conditional) | [labels](#label) |
-| [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) | [protect](#protect-file) |
-| [pwd](#print-working-directory) | [readkey](#read-keyboard) | [rename](#rename-file) | [rmdir](#remove-directory) | [sysinfo](#system-information)
-| [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) | [type](#type-file-to-terminal)
-| [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) |[xb](#run-xb-program) |
+| [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) | [palette](#palette)
+| [protect](#protect-file) | [pwd](#print-working-directory) | [readkey](#read-keyboard) | [rename](#rename-file) | [rmdir](#remove-directory) |
+| [sysinfo](#system-information) | [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) |
+| [type](#type-file-to-terminal) | [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) |[xb](#run-xb-program) |
 
 
 ## System Bar
@@ -572,6 +572,26 @@ $ cd FUN
 
 [1000.TIPI.FUN.]
 $
+```
+
+## Palette
+
+`palette <rgb-1> <rgb-2> ... <rgb-16>`
+
+`palette [/r]`
+
+Set the first 16 colors in the F18A palette registers. Values are 12 bit hex values. Leading zeros are not necessary.
+
+`/r` - reset the palette to the TMS9918A standard 16 colors.
+
+### Examples
+
+```
+[1000.TIPI.]
+$ palette 000 1111 2222 333 444 555 666 777 888 999 aaa bbb ccc ddd eee fff
+
+[1000.TIPI.]
+$ palette /r
 ```
 
 ## Protect File
