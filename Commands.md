@@ -230,7 +230,7 @@ fileset - path and file pattern for source files to copy. Wildcard * may be at b
 
 wildcard examples: `DSK1.*BAS, DSK1.MUNCHM*, TELN*, *S, *`
 
-`path` - destination device and directory
+`path` - destination device and directory with option new filename. If wildcards are used the target must be a device or directory.
 
 ### Examples
 
@@ -249,6 +249,13 @@ or copy all files from a disk to the GAMES folder on a scsi drive
 ```
 [1000.IDE1.]
 $ copy 1100.DSK1.* SCS1.GAMES.
+```
+
+copy a file to a new file with a different name on the same disk
+
+```
+[1100.DSK1.]
+$ copy FILE FILE_BAK
 ```
 
 ## Date

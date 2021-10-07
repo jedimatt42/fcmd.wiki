@@ -8,4 +8,5 @@
 
 # Executables
 
+* [FCMENU](/jedimatt42/fcmd/wiki/fcmenu)
 * [FTP](/jedimatt42/fcmd/wiki/ftp)
