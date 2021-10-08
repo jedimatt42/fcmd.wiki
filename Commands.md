@@ -587,19 +587,58 @@ $
 
 `palette [/r]`
 
-Set the first 16 colors in the F18A palette registers. Values are 12 bit hex values. Leading zeros are not necessary.
+Set the first 16 colors in the F18A palette registers. Values are 12 bit upper case hex values. Leading zeros are not necessary.
 
 `/r` - reset the palette to the TMS9918A standard 16 colors.
 
 ### Examples
 
+Create a grayscale palette (roughly respecting the pre-existing palette sense of brightness):
+
 ```
 [1000.TIPI.]
-$ palette 000 1111 2222 333 444 555 666 777 888 999 aaa bbb ccc ddd eee fff
+$ palette 000 000 444 999 111 666 333 EEE 555 AAA 777 DDD 222 BBB CCC FFF
+```
 
+Reset the palette to standard 9918A values:
+
+```
 [1000.TIPI.]
 $ palette /r
 ```
+
+Notes from PixelPedant: 
+
+The default 9918 palette values can be set as follows (or by using PALETTE /R but these are the values which would serve as the basis for small-scale changes).
+
+```
+PALETTE 000 000 2C3 5D6 54F 76F D54 4EF F54 F76 DC3 ED6 2B2 C5C CCC FFF
+```
+
+Where each value consists of three nibbles signifying (very straightforwardly) 12-bit RGB colour in the RGB order with a value from 0 to F. 
+
+Such that the values actually specified there are the 9918 palette of
+
+| TI # | Name   | Value |
+| ---- | ------ | ----- |
+| 0    | Trans  | 000   |
+| 1    | Black  | 000   |
+| 2    | MGreen | 2C3   |
+| 3    | LGreen | 5D6   |
+| 4    | DBlue  | 54F   |
+| 5    | LBlue  | 76F   |
+| 6    | DRed   | D54   |
+| 7    | Cyan   | 4EF   |
+| 8    | MRed   | F54   |
+| 9    | LRed   | F76   |
+| 10   | DYello | DC3   |
+| 11   | LYello | ED6   |
+| 12   | DGreen | 2B2   |
+| 13   | Magent | C5C   |
+| 14   | Gray   | CCC   | 
+| 15   | White  | FFF   |
+
+And such that the sort of minor modifications to the palette which are generally most useful (like changing Cyan to something else, or swapping Black with White and Grey, or what have you) can be achieved by modifying or swapping the relevant values in that default set.
 
 ## Protect File
 
