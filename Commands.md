@@ -890,6 +890,11 @@ CALL VERSION(A)
 PRINT A
 ```
 
+This requires support files in the `TIPI.FC.` directory. The Force Command distribution zip 
+contains a LOAD file that the XB cartridge will use to auto load the basic program. This 
+**must** be in the `TIPI.FC.` directory. If the `TIPI.FC.` directory is not present the 
+`XB` command will report `failed to configure XB`.
+
 ### Examples
 
 Run TI Artist Plus from a directory INSCEBOT directory on TIPI
