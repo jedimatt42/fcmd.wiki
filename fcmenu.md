@@ -63,3 +63,27 @@ Standard 32K systems should get an error if you use ForceCommand executables suc
 With SAMS, ForceCommand will provide a new set of pages for upper memory expansion, and executables like ForceCommaand's FTP or FCMENU can be safely executed. Upon exit, the previous calling executable will be paged back in and resume control.
 
 Mouse is only supported on F18A 80x30 column mode.
+
+## Environment Variables
+
+`FCM` may be set to `QUIT` in a script to cause FCMENU to exit back to the ForceCommand interactive
+command line interface when the script returns. 
+
+For example, assuming you have a script called TIPI.BAS.DEV
+
+```
+FCM=QUIT
+TIPIMAP DSK1. TIPI.BAS.
+COLOR 15 1
+CD DSK1.
+```
+
+and an FCMENU configuration line that runs `TIPI.BAS.DEV`:
+
+```
+D|Basic Dev|TIPI.BAS.DEV
+```
+
+Upon selecting `D` from FCMENU, the effects of the script will stand. The user will be in the DSK1.
+folder mapped to the TIPI.BAS. directory, and the screen color will be changed. 
+
