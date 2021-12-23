@@ -6,7 +6,6 @@ There was prior art named 4ADOS from back in the 80s as well. However, this user
 
 ### Reference Manual
 
-* [Home](/jedimatt42/fcmd/wiki/Home)
 * [Commands](/jedimatt42/fcmd/wiki/Commands)
 * [Scripting](/jedimatt42/fcmd/wiki/Scripting)
 * [API](/jedimatt42/fcmd/wiki/API)
