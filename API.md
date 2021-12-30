@@ -106,10 +106,10 @@ DisplayInformation:
   - 0x9918 == TMS9918, TMS9918A, TMS9928, TMS9929
 - int displayWidth - 40 or 80 column display
 - int displayHeight - 24, 26, or 30 row display
-  int imageAddr - vdp address of pattern image table
-  int patternAddr - vdp address of pattern definition table
-  int colorAddr - vdp address of color attribute table
-  int spritePatternAddr - vdp address of sprite pattern definition table
+- int imageAddr - vdp address of pattern image table
+- int patternAddr - vdp address of pattern definition table
+- int colorAddr - vdp address of color attribute table
+- int spritePatternAddr - vdp address of sprite pattern definition table
 
 
 ## fc_sams_info - retrieve SAMS page allocation details
@@ -392,6 +392,17 @@ Signature: `void fc_datetime(struct DateTime* datetime)`
 
 Read real-time clock data into the fields of a DateTime structure. Which source RTC is controlled by the `CLOCK` environment variable.
 
+Fields of struct DateTime:
+
+- unsigned char dayOfWeek : 1 - 7
+- unsigned int year : yyyy 
+- unsigned char month : 1 - 12
+- unsigned char day : 1 - 31
+- unsigned char hours : 0 - 23
+- unsigned char minutes : 0 - 59
+- unsigned char seconds : 0 - 59
+- unsigned char pm : 0 indicates AM, 1 indicates PM
+
 ## fc_find_dsr - return the device service routine info for a given device name. Search starts at given crubase.
 
 API_ID: 0x28
@@ -465,21 +476,45 @@ Copy a string from s to d, returning d. Copy upto the limit number of characters
 
 API_ID: 0x30
 
+Signature: `char* fc_strcat(char* d, char* s)`
+
+Copy a string s to end of string d. Return d.
+
 ## fc_strtok - take a token from the front of a c string
 
 API_ID: 0x31
+
+Signature: `char* fc_strtok(char* str, int delim)`
+
+Tokenize a string. Uses a common buffer for return value. If str is set, find occurance of delim character in the string, and set it to the null terminater, returning str. The location of delim is stored internally for subsequent calls. 
+
+If str is 0, then the previous location of delim is continued from. The new value of delim is searched for, the string is terminated and returned. 
+
+If delim is not found, the entire string is returned. 
+
+This modifies in place the original input string.
 
 ## fc_strtokpeek - peek at a token from the front of a c string
 
 API_ID: 0x32
 
+Signature: `char* fc_strtokpeek(char* str, int delim)`
+
+Return the str, or if str is 0, the continuation point from a previous call to strtok. Does not modify the string in place, but instead copies the found token to a common buffer before returning it. Does not advance the cursor for subsequent calls.
+
 ## fc_strlen - return length of a c string
 
 API_ID: 0x33
 
+Signature: `int fc_strlen(char* str)`
+
+Return the length of the null terminated c string str
+
 ## fc_strcmp - compare 2 c strings lexographically
 
 API_ID: 0x34
+
+
 
 ## fc_strcmpi - case insensitive string comparison
 
