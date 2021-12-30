@@ -611,116 +611,268 @@ Set address of function the ANSI terminal emulator can use to respond to a netwo
 
 API_ID: 0x40
 
+Signature: `void fc_vdp_setchar(int addr, int ch)`
+
+Write ch to VDP address addr.
+
 ## fc_vdp_get_cursor_addr - 
 
 API_ID: 0x41
+
+Signature: `unsigned int fc_vdp_get_cursor_addr()`
+
+Return VDP address of terminal cursor.
 
 ## fc_ui_drop_down -
 
 API_ID: 0x42
 
+Signature: `void fc_ui_drop_down(int lines)`
+
+Draw a ANSI character bordered window shade type drop down for prompting or modal dialog style text UI such as
+used by the built-in ED command when saving files.
+
 ## fc_ui_gotoxy - 
 
 API_ID: 0x43
+
+Signature: `void fc_ui_gotoxy(int x, int y)`
+
+Move terminal cursor to x, y coordinate. Coordinates are 1 based. 
 
 ## fc_speech_reset -
 
 API_ID: 0x44
 
+Signature: `void fc_speech_reset()`
+
+Send reset command to speech synthesizer.
+
 ## fc_detect_speech - 
 
 API_ID: 0x45
+
+Signature: `int fc_detect_speech()`
+
+Return 0 if no speech synthesizer is present. Return 1 if it is present.
 
 ## fc_say_vocab -
 
 API_ID: 0x46
 
+Signature: `void fc_say_vocab(int speechAddr)`
+
+Issue a command to the speech synthesizer to say vocabular word at speech address speechAddr. Constants for all the
+built-in vocabulary word speech addresses are in `vocab.h`
+
 ## fc_say_data - 
 
 API_ID: 0x47
+
+Signature: `void fc_say_data(const char* addr, int len)`
+
+Given a buffer in CPU ram of LPC code, stream it to the speech synthesizer. This is a blocking operation, that waits until the last segment of the speech data has been accepted into the synthesizer's fifo.
 
 ## fc_speech_start -
 
 API_ID: 0x48
 
+Signature: `void fc_speech_start(struct LpcPlaybackCtx* ctx)`
+
+Given a LpcPlaybackCtx with a pointer to the LPC data, and the remaining byte count to send, send the first command code and intial fifo (16 bytes) worth of LPC data to the synthesizer. Use fc_speech_continue with the same LpcPlaybackCtx to continue. Modifies ctx to track remaining data to send.
+
 ## fc_speech_continue -
 
 API_ID: 0x49
+
+Signature: `void fc_speech_continue(struct LpcPlaybackCtx* ctx)`
+
+Checks the speech synthesizer status if there is room in the fifo to accept more data. If so, send upto 8 more bytes of data to the fifo. Modifies ctx to track remaining data to send. Call this function repeatedly until `ctx->remaining` is 0 which indicates all data has been sent to the synthesizer.
 
 ## fc_speech_wait -
 
 API_ID: 0x4A
 
+Signature: `void fc_speech_wait()`
+
+Block in a loop checking the speech synthsizer status until it indicates the LPC fifo is empty and the synthesizer is no longer speaking.
+
 ## fc_tipi_mouse -
 
 API_ID: 0x4B
+
+Signature: `void fc_tipi_mouse(struct MouseData8 mouseData)`
+
+Read mouse data from TIPI device. Does not manipulate mouse pointer or any display attributes. Works in any video mode. MouseData pointerx and pointery fields are not set. 
+
+Fills in MouseData fields:
+
+- char mx - delta for movement on x-axis
+- char my - delta for movement on y-axis
+- char buttons - byte holding which buttons were pressed on last read. 
+- int pointerx - used by fc_mouse_enable, fc_mouse_move, and fc_mouse_disable functions
+
+Constants for buttons:
+
+- MB_LEFT - 0x01
+- MB_RIGHT - 0x02
+- MB_MID - 0x04
 
 ## fc_tipi_mouse_move -
 
 API_ID: 0x4C
 
+Signature: `void fc_tipi_mouse_move(struct MouseData* mouseData)`
+
+Note: Requires ForceCommand to be on F18A in 80x30 column mode.
+
+Reads mouse data from TIPI and updates location of sprite #1 and #2 as a 2 color mouse pointer.
+Mouse pointer will not show up unless fc_tipi_mouse_enable has been called. 
+
 ## fc_tipi_mouse_enable -
 
 API_ID: 0x4D
+
+Signature: `void fc_tipi_mouse_enable(struct MouseData* mouseData)`
+
+Note: Requires ForceCommand to be on F18A in 80x30 column mode.
+
+Setup initial values of mouse pointer location and sprite patterns for sprite #1 and #2, and enable the sprites.
+Initial location is at the center of the screen.
 
 ## fc_tipi_mouse_disable -
 
 API_ID: 0x4E
 
+Signature: `void fc_tipi_mouse_disable()`
+
+Note: Requires ForceCommand to be on F18A in 80x30 column mode.
+
+Hide sprites disabling the mouse pointer.
+
 ## fc_tls_connect -
 
 API_ID: 0x4F
+
+Signature: `unsigned int fc_tls_connect(unsigned int socketId, unsigned char* hostname, unsigned char* port)`
+
+Use TIPI to open a TLS socket connection to the specified server hostname and port. Asssociate the open socket
+to the given socketId. Returns the message result documented by TIPI TCP socket API.
 
 ## fc_tls_close -
 
 API_ID: 0x50
 
+Signature: `unsigned int fc_tls_close(unsigned int socketId)`
+
+Use TIPI to close an open TLS socket. `socketId` is the handle number used when the socket was opened.
+
 ## fc_tls_read_socket -
 
 API_ID: 0x51
+
+Signature: `int fc_tls_read_socket(unsigned int socketId, unsigned char* buf, int bufsize)`
+
+Use TIPI to read data from a TLS socket. Reading is non-blocking. Returns the number of characters read.
+This will be 0 if no data was available. Data will be stored in `buf`, upto the limit specified by `bufsize`.
 
 ## fc_tls_send_chars -
 
 API_ID: 0x52
 
+Signature: `int fc_tls_send_chars(unsigned int socketId, unsigned char* buf, int size)`
+
+Use TIPI to write data to a TLS socket. Returns TIPI messaging result. May fail if remote has closed 
+the connection. Remote closure is only detectable by performing this write, until it fails.
+
 ## fc_init_socket_buffer - 
 
 API_ID: 0x53
+
+Signature: `void fc_init_socket_buffer(struct SocketBuffer* socket_buf, int tls, unsigned int socketId)`
+
+Initialize a socket buffer for use with fc_readline and fc_readstream. Sets if the socket is TLS and what TIPI socketId was used when connecting.
+
+The SocketBuffer is a stateful context for taking upto 256 byte single line data or fixed size buffer data that doesn't necessary fit nicely into the data volume transfered when reading from the socket. It has a 256 byte line buffer, and 256 byte raw byte buffer, as well as book-keeping attributes.
 
 ## fc_readline -
 
 API_ID: 0x54
 
+Signature: `char* fc_readline(struct SocketBuffer* socket_buf)`
+
+Read a line from a TCP or TLS socket using buffered IO. Can only handle lines upto 255 characters long. socket_buf must have been initialized once for use with the desired socket. Reads from the socket when necessary to refill the buffer if a line terminator is not reached. Line terminator is 0x10 or 0x13, 0x10.
+
 ## fc_readstream -
 
 API_ID: 0x55
+
+Signature: `int fc_readstream(struct SocketBuffer* socket_buf, char* block, int limit)`
+
+Read upto limit characters into block, a buffer you provide, from the socket_buf. Will try to refill socket_buf if limit is not reached. Returns the actual number of bytes copied into block. 
 
 ## fc_list_init - 
 
 API_ID: 0x56
 
+Signature: `void fc_list_init(struct List* list, void* addr, void* ceiling)`
+
+Initialize a List sructure to reference a bound chunk of CPU memory. The List struct has the following fields:
+
+- char* addr - low address of list data
+- char* end - address of free space at end of list
+- char* ceiling - top address that cannot be exceeded.
+
 ## fc_list_push - 
 
 API_ID: 0x57
+
+Signature: `void fc_list_push(struct List* list, char* buffer, int length)`
+
+Copy the data in buffer to a new entry at the front of the list, typically for use of the list as a LIFO. If there is not room in the list, without exceeding ceiling, then first-in items are dropped to make room. So this is silently lossy.
 
 ## fc_list_pop - 
 
 API_ID: 0x58
 
+Signature: `void fc_list_pop(struct List* list, char* buffer, int limit)`
+
+Copy the data from the front of the list to buffer, upto limit. Item is then removed from the list.
+
 ## fc_list_get - 
 
 API_ID: 0x59
+
+Signature: `struct ListEntry* fc_list_get(struct List* list, int index)`
+
+Get pointer to ListEntry at given index. Index is 0 based. Data remains in list.
+
+ListEntry has 2 fields:
+
+- int length - number of bytes in data
+- char* data - address of actual data
 
 ## fc_textcolor - 
 
 API_ID: 0x5A
 
+Signature: `unsigned int fc_textcolor(unsigned int color)`
+
+Directly set the foreground color of the screen for future writes. If in 40 column mode, changes the color for all characters on the screen. Returns the old value of the foreground color.
+
 ## fc_bgcolor - 
 
 API_ID: 0x5B
+
+Signature: `unsigned int fc_bgcolor(unsigned int color)`
+
+Directly set the background color for text of future writes. If in 40 column mode, sets the background color of all tiles immediately. Returns the old value of the background color.
 
 ## fc_bordercolor -
 
 API_ID: 0x5C
 
+Signature: `unsigned int fc_bordercolor(unsigned int color)`
+
+Directly set the border color that surrounds the screen's writeable tile area. Does not set the text attribute color. Returns 0.
 
