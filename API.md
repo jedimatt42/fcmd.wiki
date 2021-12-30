@@ -860,6 +860,8 @@ Signature: `unsigned int fc_textcolor(unsigned int color)`
 
 Directly set the foreground color of the screen for future writes. If in 40 column mode, changes the color for all characters on the screen. Returns the old value of the foreground color.
 
+There are constants for all 16 colors in `fc_api.h` starting with COLOR_, such as COLOR_CYAN.
+
 ## fc_bgcolor - 
 
 API_ID: 0x5B
