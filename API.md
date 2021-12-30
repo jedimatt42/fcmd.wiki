@@ -514,51 +514,98 @@ Return the length of the null terminated c string str
 
 API_ID: 0x34
 
+Signature: `int fc_strcmp(char* a, char* b)`
 
+Lexigraphical comparison of string a to b. Returns -1 if a is before b, 1 if a is after b, 0 if a and b are equal.
 
 ## fc_strcmpi - case insensitive string comparison
 
 API_ID: 0x35
 
+Signature: `int fc_strcmpi(char* a, char* b)`
+
+Dictionary order comparison of string a to b. Returns -1 if a is before b, 1 if a is after b, 0 if a and b are equal.
+Like lexigraphical order, but ignoring uppercase vs lowercase differences.
+
 ## fc_indexof - find index of character in string
 
 API_ID: 0x36
+
+Signature: `int fc_indexof(char* str, int c)`
+
+Find index in str of character c starting from the beginning of str. Returns -1 if c is not found.
 
 ## fc_lindexof - find last index of character in string
 
 API_ID: 0x37
 
+Signature: `int fc_lindexof(char* str, int c, int start)`
+
+Find index of c in str, starting at offset start, searching backwards toward offset 0. Returns -1 if c is not found.
+
 ## fc_str_startswith - test if string starts with a given prefix
 
 API_ID: 0x38
+
+Signature: `int fc_str_startswith(const char* str, const char* prefix)`
+
+Return 1 if str begins with prefix, otherwise return 0.
 
 ## fc_str_endswith - test if string ends with a given suffix
 
 API_ID: 0x39
 
+Signature: `int fc_str_endswith(const char* str, const char* suffix)`
+
+Return 1 if the end of str is equal to the suffix, otherwise return 0.
+
 ## fc_basictocstr - convert a BASIC format string to a c string
 
 API_ID: 0x3A
+
+Signature: `int fc_basictocstr(const char* str, char* buf)`
+
+Copy a BASIC string, to a null terminated c string. A BASIC string is not null terminated, and the first byte is the length of the string, such as { 0x04, 'f', 'o', 'u', 'r' }
 
 ## fc_strset - set a block of memory to a given character
 
 API_ID: 0x3B
 
+Signature: `void fc_strset(char* buffer, int value, int limit)`
+
+Set memory at buffer to buffer + limit, such that all bytes have the given value.
+
 ## fc_next_token - cursor approach to tokenizing string
 
 API_ID: 0x3C
+
+Signature: `char* fc_next_token(char* dst, char* str, int delim)`
+
+Copies a token from str upto occurance of delim into dst. Returns address in str after occurance of delim. The return pointer is typically passed in as str on subsequent calls to get the next token. Returns 0 if no the end of str was reached.
 
 ## fc_beep - play classic TI-99/4A affirmative tone
 
 API_ID: 0x3D
 
+Signature: `void fc_beep()`
+
+Play typical affirmative sound, such as that used in a TI BASIC prompt.
+
 ## fc_honk - play classic TI-99/4A failure tone
 
 API_ID: 0x3E
 
+Signature: `void fc_honk()`
+
+Play typical negative tone, such as used in TI BASIC for bad input.
+
 ## fc_set_identify_hook - set callback for terminal identify request
 
 API_ID: 0x3F
+
+Signature: `void fc_set_identify_hook(identify_callback cb)`
+
+Set address of function the ANSI terminal emulator can use to respond to a network server terminal identify request. Useful only if implmenting a TCP network terminal client, such as telnet. THe Terminal screen normally only responds to commands by displaying data to the screen in a controlled way. However the identify command is not meant to be shown to the user, but instead sent back by the client to the network server. If you are implementing something like telnet you can register a function that receives a flag containing identify response information. If the identify request was a CSI 'c' command, flag will be 0. If the identify request was a CSI 'n' command, the flag will have the high bit set, along with the current cursor coordinates packed in.
 
 ## fc_vdp_setchar - 
 
