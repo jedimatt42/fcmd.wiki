@@ -8,7 +8,7 @@ There was prior art named 4ADOS from back in the 80s as well. However, this user
 
 * [Commands](/jedimatt42/fcmd/wiki/Commands)
 * [Scripting](/jedimatt42/fcmd/wiki/Scripting)
-* [API](/jedimatt42/fcmd/wiki/API)
+* [APIGuide](/jedimatt42/fcmd/wiki/APIGuide)
 * [Variables](/jedimatt42/fcmd/wiki/Variables)
 
 ### Additional Executables
