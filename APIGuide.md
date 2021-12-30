@@ -32,6 +32,13 @@ A wrapper macro has been created for tms9900-gcc, along with symbol names for ea
   fc_tputs("Hello World\n");
 ```
 
+From C the functions are all defined in the `fc_api.h` header file. There are additional header files with conveniences included:
+
+- fc_api.h - the main API header file with all the built-in functions and structures defined.
+- kscan.h - keyboard modes and mode 5 keycode constants for use with the fc_kscan routine.
+- ioports.h - macros, constants and inline functions for direct efficient writing to the VDP and it's memory.
+- vocab.h - constants for the speech synthesizer vocabulary.
+
 In assembly, this would be
 
 ```tms9900
