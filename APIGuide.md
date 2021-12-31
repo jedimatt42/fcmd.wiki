@@ -2,7 +2,7 @@
 
 Force Command exposes many useful ROM routines to extension programs, so that they may act something like a BIOS. Programs using these routines can participate in the current 80 or 40 column screen setup, and cooperate with the force command system.
 
-There are example programs and build systems in the repository [jedimatt42/fcmd](https://github.com/jedimatt42/fcmd/examples).
+There are example programs and build systems in the repository [jedimatt42/fcmd](https://github.com/jedimatt42/fcmd/tree/main/example/gcc).
 
 The GCC cross-complier toolchain targetting the tms9900 is a pre-requisite:
 
