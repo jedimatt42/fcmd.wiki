@@ -14,7 +14,8 @@ There was prior art named 4ADOS from back in the 80s as well. However, this user
 
 * [Executables](/jedimatt42/fcmd/wiki/Executables)
 * [APIGuide](/jedimatt42/fcmd/wiki/APIGuide)
-* [API](/jedimatt42/fcmd/wiki/API)
+* [API Reference](/jedimatt42/fcmd/wiki/API)
+* [MemoryMap](/jedimatt42/fcmd/wiki/MemoryMap)
 
 ### Additional Executables
 
