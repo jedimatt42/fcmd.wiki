@@ -4,6 +4,10 @@ Force Command exposes many useful ROM routines to extension programs, so that th
 
 There are example programs and build systems in the repository [jedimatt42/fcmd](https://github.com/jedimatt42/fcmd/examples).
 
+The GCC cross-complier toolchain targetting the tms9900 is a pre-requisite:
+
+- [tms9900 Gcc Install Guide](/jedimatt42/fcmd/wiki/tms9900gcc-Ubuntu-Installation-Guide)
+
 ## API Functions
 
 There are more than 90 function in the ForceCommand ROM that can be called from executables. They provide information about the current system and environment, utilities for file access, string manipulation, Real Time Clock, TIPI Sockets, mouse, and messaging, and other conveniences.
