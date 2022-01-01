@@ -74,7 +74,7 @@ Attention: bank_ids are 0 based 8K chunks of your binary's .text segment. The SA
 
 SAMS executables should link `.text` segments/code into `>A000 - >BFFF`, `.data` and `.bss` segments should be linked into the remaining 16k at `>C000`. The loader will complete with the first 2 pages mapped into `>A000`, and the last 4 pages mapped into `>C000`
 
-There are example programs with Makefiles and linkfiles setup for gcc. [Examples](/jedimatt42/fcmd/examples/gcc)
+There are example programs with Makefiles and linkfiles setup for gcc. [Examples](/https://github.com/jedimatt42/fcmd/tree/main/example/gcc)
 
 ## Force Command API
 
@@ -88,6 +88,6 @@ For GCC, there are inline function stubs that can be included and then called. F
 
 Further API documentation is here:
 
-[APIGuide](/jedimatt42/fcmd/wiki/APIGuide)
-[API Reference](/jedimatt42/fcmd/wiki/API)
+- [APIGuide](/jedimatt42/fcmd/wiki/APIGuide)
+- [API Reference](/jedimatt42/fcmd/wiki/API)
 
