@@ -26,7 +26,7 @@ There was prior art named 4ADOS from back in the 80s as well. However, this user
 
 I post the latest binaries to first post in thread on Atariage (although I keep renaming the thread) so here is a search link that will always find it:
 
-[Force Command on Atariage](https://atariage.com/forums/search/?&q=Force%20Command%20kinda%20like%20command.com&search_and_or=and&search_in=titles)
+[Force Command on Atariage](https://atariage.com/forums/topic/290966-force-command-ver-20-kinda-like-commandcom-from-1985-no-tipi-required/)
 
 view [ChangeLog](ChangeLog)
 
