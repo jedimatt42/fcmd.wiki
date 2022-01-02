@@ -16,3 +16,4 @@
 
 * [FCMENU](/jedimatt42/fcmd/wiki/fcmenu)
 * [FTP](/jedimatt42/fcmd/wiki/ftp)
+* [TELNET](/jedimatt42/fcmd/wiki/telnet)

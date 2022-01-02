@@ -21,6 +21,7 @@ There was prior art named 4ADOS from back in the 80s as well. However, this user
 
 * [FCMENU](/jedimatt42/fcmd/wiki/fcmenu)
 * [FTP](/jedimatt42/fcmd/wiki/ftp)
+* [TELNET](/jedimatt42/fcmd/wiki/telnet)
 
 ## Download binaries
 
