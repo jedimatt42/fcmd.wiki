@@ -15,5 +15,7 @@
 # Executables
 
 * [FCMENU](/jedimatt42/fcmd/wiki/fcmenu)
+* [FONT](/jedimatt42/fcmd/wiki/font)
 * [FTP](/jedimatt42/fcmd/wiki/ftp)
 * [TELNET](/jedimatt42/fcmd/wiki/telnet)
+* [VIRGIL99](/jedimatt42/fcmd/wiki/virgil99)

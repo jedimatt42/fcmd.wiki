@@ -19,6 +19,20 @@ be overridden by setting the variable.
 
 Note: MBP/MBPII is limited, and does not track current year.
 
+### FONT
+
+Set FONT to the pathname of a FONT file to load. These should be PROGRAM image files with no header, starting at character ascii code 0. 
+
+When the screen display mode is setup, such as when changing widths or running a program like VIRGIL99 that forces 80 column mode, then the font in the specified file is loaded. If there is an error loading that font, then the default ForceCommand font from ROM is loaded. If the FONT environment variable isn't specified, the default pathname of `TIPI.FC.FCFONT` is used.
+
+example:
+
+```
+FONT=TIPI.FC.MDOSANSI
+```
+
+Force Command includes 2 font files, and the built in font. You can load XB256 type fonts with the executable `FC.BIN.FONT` `/w` option, and then save back out as a file for use with the `FONT` environment varialbe using the `FC.BIN.FONT` `/s` option.
+
 ### PATH
 
 Define the search path for scripts and executables used when the given command is not a built-in command.

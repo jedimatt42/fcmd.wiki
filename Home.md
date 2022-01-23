@@ -20,8 +20,10 @@ There was prior art named 4ADOS from back in the 80s as well. However, this user
 ### Additional Executables
 
 * [FCMENU](/jedimatt42/fcmd/wiki/fcmenu)
+* [FONT](/jedimatt42/fcmd/wiki/font)
 * [FTP](/jedimatt42/fcmd/wiki/ftp)
 * [TELNET](/jedimatt42/fcmd/wiki/telnet)
+* [VIRGIL99](/jedimatt42/fcmd/wiki/virgil99)
 
 ## Download binaries
 
