@@ -7,9 +7,10 @@
 | [drives](#list-drives) | [echo](#echo-to-terminal) | [env](#environment-variables) | [exit](#exit-force-command) | [fg99](#finalgrom) |
 | [goto](#goto) | [help](#help) | [history](#history) | [if](#conditional) | [labels](#label) |
 | [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) | [palette](#palette)
-| [protect](#protect-file) | [pwd](#print-working-directory) | [readkey](#read-keyboard) | [rename](#rename-file) | [rmdir](#remove-directory) |
-| [sysinfo](#system-information) | [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) |
-| [type](#type-file-to-terminal) | [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) |[xb](#run-xb-program) |
+| [protect](#protect-file) | [pwd](#print-working-directory) | [readkey](#read-keyboard) | [rename](#rename-file) | [rdemdk](#rd-emulate-drive) |
+| [rdpart](#rd-partition) | [rdvol](#rd-volume) |[rmdir](#remove-directory) |[sysinfo](#system-information) |
+| [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) | [type](#type-file-to-terminal) |
+| [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) |[xb](#run-xb-program) | |
 
 
 ## System Bar
@@ -683,6 +684,56 @@ Rename a file or directory at the current location
 ```
 [1100.DSK1.]
 $ rename LOAD DONTLOAD
+```
+
+## RD Partition
+
+`rdpart <ram> <drive> <spool>`
+
+Partition a Myarc EXP-1 ramdisk. If the device is a 128k card, then the sum of <ram> <drive> and <spool> must be 128.
+If the device is a 512k card, then the sum of all three must be 512.
+
+ram - may only be 32 or 128 to set the number in kilobytes to allocate to expansion ram.
+
+drive - the size in kilobytes of the ramdisk allocation.
+
+spool - the size in kilobytes of the print spool allocation.
+
+If the partition allocations are changed then the ramdisk data is erased.
+
+### Examples
+
+```
+[1000.DSK1.]
+$ rdpart 32 400 80
+```
+
+## RD Emulate Drive
+
+`rdemdk <drive>`
+
+Set the DSK drive number to emulate. 
+
+`<drive>` - Setting to 0 disables emulation, values 1 - 5 enable.
+
+### Examples
+
+```
+[1000.DSK1.]
+$ rdemdk 1
+```
+
+## RD Volume
+
+`rdvol <volume-name>`
+
+Set the ramdisk volume name.
+
+### Examples
+
+```
+[1000.DSK1.]
+$ rdvol ZIPPY
 ```
 
 ## Remove Directory

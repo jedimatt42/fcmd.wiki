@@ -6,8 +6,9 @@ Force Command has been tested either through real hardware or emulation to manag
 
 * TIPI (hardware)
 * Texas Instruments DSSD Floppy Disk Controller (hardware)
-* Corcomp Floppy Disk Controller (emulation)
+* Corcomp Floppy Disk Controller (hardware)
 * Myarc HFDC (emulation)
+* Myarc EXP-1 Ramdisk (emulation)
 * Theiry's IDE w/Fred Kaal's IDEAL DSR (hardware)
 * Fred Kaal's HDX (community)
 * Horizon Ramdisk (emulation)
