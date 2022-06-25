@@ -8,9 +8,9 @@
 | [goto](#goto) | [help](#help) | [history](#history) | [if](#conditional) | [labels](#label) |
 | [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) | [palette](#palette)
 | [protect](#protect-file) | [pwd](#print-working-directory) | [readkey](#read-keyboard) | [rename](#rename-file) | [rdemdk](#rd-emulate-drive) |
-| [rdpart](#rd-partition) | [rdvol](#rd-volume) |[rmdir](#remove-directory) |[sysinfo](#system-information) |
-| [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) | [type](#type-file-to-terminal) |
-| [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) |[xb](#run-xb-program) | |
+| [rdpart](#rd-partition) | [rdvol](#rd-volume) |[rmdir](#remove-directory) |[sysinfo](#system-information) | [tipibeeps](#play-tipi-beeps) |
+| [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) | [type](#type-file-to-terminal) | [unprotect](#unprotect-file) |
+| [ver](#print-version) | [width](#set-screen-width) |[xb](#run-xb-program) | | |
 
 
 ## System Bar
