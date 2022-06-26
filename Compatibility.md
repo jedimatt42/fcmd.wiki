@@ -9,6 +9,7 @@ Force Command has been tested either through real hardware or emulation to manag
 * Corcomp Floppy Disk Controller (hardware)
 * Myarc HFDC (emulation)
 * Myarc EXP-1 Ramdisk (emulation)
+* Foundation Ramdisk w/Myarc DSR (hardware)
 * Theiry's IDE w/Fred Kaal's IDEAL DSR (hardware)
 * Fred Kaal's HDX (community)
 * Horizon Ramdisk (emulation)
