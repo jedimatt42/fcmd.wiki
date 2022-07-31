@@ -14,6 +14,7 @@
 
 # Executables
 
+* [DISKIMAGE](/jedimatt42/fcmd/wiki/diskimage)
 * [FCMENU](/jedimatt42/fcmd/wiki/fcmenu)
 * [FONT](/jedimatt42/fcmd/wiki/font)
 * [FTP](/jedimatt42/fcmd/wiki/ftp)
