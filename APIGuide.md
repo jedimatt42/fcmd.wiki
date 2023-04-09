@@ -6,7 +6,7 @@ There are example programs and build systems in the repository [jedimatt42/fcmd]
 
 The GCC cross-complier toolchain targetting the tms9900 is a pre-requisite:
 
-- [tms9900 Gcc Install Guide](/jedimatt42/fcmd/wiki/tms9900gcc-Ubuntu-Installation-Guide)
+- [tms9900 Gcc Install Guide](tms9900gcc-Ubuntu-Installation-Guide)
 
 ## API Functions
 
@@ -14,7 +14,7 @@ There are more than 90 function in the ForceCommand ROM that can be called from 
 
 A Complete list and description of each function is provided:
 
-* [API](/jedimatt42/fcmd/wiki/API) function reference
+* [API](API) function reference
 
 ## Calling API Functions
 

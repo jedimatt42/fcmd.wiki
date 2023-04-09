@@ -6,7 +6,7 @@ API_ID: 0x0
 
 Signature: `void fc_tputc(int c)`
 
-Output a single character to the ANSI soft terminal. See section [ANSI Terminal](/jedimatt42/fcmd/wiki/APIGuide#ansi-terminal) for details on how terminal interprets characters.
+Output a single character to the ANSI soft terminal. See section [ANSI Terminal](APIGuide#ansi-terminal) for details on how terminal interprets characters.
 
 - int c - character to display - byte value in LSB
 
@@ -16,7 +16,7 @@ API_ID: 0x1
 
 Signature `void fc_tputs(const char* str)`
 
-Output the sequence of characters in the null terminated c-string 'str'. See section [ANSI Terminal](/jedimatt42/fcmd/wiki/APIGuide#ansi-terminal) for details on how terminal interprets characters.
+Output the sequence of characters in the null terminated c-string 'str'. See section [ANSI Terminal](APIGuide#ansi-terminal) for details on how terminal interprets characters.
 
 - const char* str - address of 0 terminated byte sequence to display
 

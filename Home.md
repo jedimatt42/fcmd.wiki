@@ -6,24 +6,24 @@ There was prior art named 4ADOS from back in the 80s as well. However, this user
 
 ### Reference Manual
 
-* [Commands](/jedimatt42/fcmd/wiki/Commands)
-* [Scripting](/jedimatt42/fcmd/wiki/Scripting)
-* [Variables](/jedimatt42/fcmd/wiki/Variables)
+* [Commands](Commands)
+* [Scripting](Scripting)
+* [Variables](Variables)
 
 ### Developer Guide
 
-* [Executables](/jedimatt42/fcmd/wiki/Executables)
-* [APIGuide](/jedimatt42/fcmd/wiki/APIGuide)
-* [API Reference](/jedimatt42/fcmd/wiki/API)
-* [MemoryMap](/jedimatt42/fcmd/wiki/MemoryMap)
+* [Executables](Executables)
+* [APIGuide](APIGuide)
+* [API Reference](API)
+* [MemoryMap](MemoryMap)
 
 ### Additional Executables
 
-* [FCMENU](/jedimatt42/fcmd/wiki/fcmenu)
-* [FONT](/jedimatt42/fcmd/wiki/font)
-* [FTP](/jedimatt42/fcmd/wiki/ftp)
-* [TELNET](/jedimatt42/fcmd/wiki/telnet)
-* [VIRGIL99](/jedimatt42/fcmd/wiki/virgil99)
+* [FCMENU](fcmenu)
+* [FONT](font)
+* [FTP](ftp)
+* [TELNET](telnet)
+* [VIRGIL99](virgil99)
 
 ## Download binaries
 

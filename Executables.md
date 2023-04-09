@@ -88,6 +88,6 @@ For GCC, there are inline function stubs that can be included and then called. F
 
 Further API documentation is here:
 
-- [APIGuide](/jedimatt42/fcmd/wiki/APIGuide)
-- [API Reference](/jedimatt42/fcmd/wiki/API)
+- [APIGuide](APIGuide)
+- [API Reference](API)
 
