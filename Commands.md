@@ -4,13 +4,13 @@
 | -------- | ------ | --- | --- | --- |
 | [bar](#system-bar) | [cd](#change-directory) | [cfmount](#mount-compact-flash-volumes) | [checksum](#file-checksum) | [cls](#clear-screen) |
 | [color](#set-color) | [copy](#copy-files) | [date](#date) | [delete](#delete-file) | [dir](#list-directory) |
-| [drives](#list-drives) | [echo](#echo-to-terminal) | [env](#environment-variables) | [exit](#exit-force-command) | [fg99](#finalgrom) |
-| [goto](#goto) | [help](#help) | [history](#history) | [if](#conditional) | [labels](#label) |
-| [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) | [palette](#palette)
-| [protect](#protect-file) | [pwd](#print-working-directory) | [readkey](#read-keyboard) | [rename](#rename-file) | [rdemdk](#rd-emulate-drive) |
-| [rdpart](#rd-partition) | [rdvol](#rd-volume) |[rmdir](#remove-directory) |[sysinfo](#system-information) | [tipibeeps](#play-tipi-beeps) |
-| [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) | [type](#type-file-to-terminal) | [unprotect](#unprotect-file) |
-| [ver](#print-version) | [width](#set-screen-width) |[xb](#run-xb-program) | | |
+| [drives](#list-drives) | [echo](#echo-to-terminal) | [ed](#editor) | [env](#environment-variables) | [exit](#exit-force-command) | 
+| [fg99](#finalgrom) | [goto](#goto) | [help](#help) | [history](#history) | [if](#conditional) |
+| [labels](#label) | [load](#load-ea5-program) | [lvl2](#list-io-subroutines) | [mkdir](#make-directory) | [path](#path) |
+| [palette](#palette) | [protect](#protect-file) | [pwd](#print-working-directory) | [readkey](#read-keyboard) | [rename](#rename-file) | 
+| [rdemdk](#rd-emulate-drive) | [rdpart](#rd-partition) | [rdvol](#rd-volume) | [rmdir](#remove-directory) | [sysinfo](#system-information) |
+| [tipibeeps](#play-tipi-beeps) | [tipihalt](#halt-tipi-raspberry-pi) | [tipimap](#tipi-dsk-mapping) | [tipireboot](#reboot-tipi-raspberry-pi) | [type](#type-file-to-terminal) |
+| [unprotect](#unprotect-file) | [ver](#print-version) | [width](#set-screen-width) |[xb](#run-xb-program) | | 
 
 
 ## System Bar
@@ -373,6 +373,30 @@ Display the value of a variable
 
 ```
 echo $(VARNAME)
+```
+
+## Editor
+
+`ed [filepath]`
+
+Built in editor for DISPLAY VARIABLE 80 files.
+
+filepath - path and name of file to open.
+
+Once in the editor, press F7(AID) to view availble command keys. When writing 
+the file, it will prompt you to confirm the output destination. You may write 
+to a different file than you opened.
+
+### Examples
+
+```
+[1100.TIPI.]
+$ ED AUTOCMD
+```
+
+```
+[1100.TIPI.]
+$ ED TIPI.BAS.TEST/XB
 ```
 
 ## Environment Variables
