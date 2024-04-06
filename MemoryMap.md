@@ -79,6 +79,7 @@ Also when SAMS is available, executables are loaded into SAMS pages sequentially
 SAMS page map:
 
 | Page | Address       | Purpose                    |
+| ---- | ------------- | -------------------------- |
 | 0    | 0x2000        | Force Command runtime data |
 | 1    | 0x3000        | Force Command stack        |
 | 2,3  | 0xB000-0xCFFF | command history            |
@@ -93,6 +94,7 @@ Note, when the LOAD, FG99, or XB commands are used to run a legacy EA5 program, 
 EA5 SAMS map:
 
 | Page | Address |
+| ---- | ------- |
 | 2    | 0x2000  |
 | 3    | 0x3000  |
 | 10   | 0xA000  |
